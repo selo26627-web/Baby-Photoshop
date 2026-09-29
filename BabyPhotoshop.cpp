@@ -56,7 +56,6 @@ void grayscale(Image& image)
     }
 }
 //flip
-void flip() {
     void horizontalFlip(Image & image)
     {
         for (int i = 0; i < image.width / 2; i++)
@@ -86,4 +85,3 @@ void flip() {
             }
         }
     }
-}
