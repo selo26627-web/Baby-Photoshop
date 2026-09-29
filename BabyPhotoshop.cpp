@@ -58,7 +58,7 @@ void grayscale(Image& image)
 //flip
 void horizontalFlip(Image& image)
 {
-    for (int i = 0; i < image.width; i++)
+    for (int i = 0; i < image.width / 2; i++)
     {
         for (int j = 0; j < image.height; j++)
         {
@@ -75,7 +75,7 @@ void verticalFlip(Image& image)
 {
     for (int i = 0; i < image.width; i++)
     {
-        for (int j = 0; j < image.height; j++)
+        for (int j = 0; j < image.height / 2; j++)
         {
             for (int k = 0; k < 3; k++)
             {
