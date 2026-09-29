@@ -11,16 +11,16 @@ void frame() {
 	cin >> your_image;
 	Image image(your_image);
 
-	string your_design; // 7ot sortak ya 3oyony
+	string your_design;
 	cout << "Enter your design: \nornate or simple?\n";
 	cin >> your_design;
 
-	cout << "choose frame color : " << endl; // 7ot el color eli enta 3ayzo
+	cout << "choose frame color : " << endl; 
 	cout << "red or green or blue or white or black" << endl;
 	string color;
 	cin >> color;
 
-	int H, W; ////ba5aleh y3ady 3ala kol pixel bel tol w 3ard
+	int H, W;
 	for (H = 0; H < image.height; H++) {
 		for (W = 0; W < image.width; W++) {
 
@@ -97,11 +97,49 @@ void frame() {
 			}
 		}
 	}
-	cout << "asamy srotak eh 3a4an a3melaha save ? \n";
-	string new_frame;
-	cin >> new_frame;
-	image.saveImage(new_frame);
 }
+
+////framee
+
+#define _CRT_SECURE_NO_WARNINGS
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+#include "Image_Class.h" 
+
+void resize() {
+	int new_w, new_h;
+	cout << "your new width?\n";
+	cout << "your new height?\n";
+	cin >> new_w >> new_h;
+
+	Image new_photo(new_w, new_h);
+
+	float w_ratio = (float)image.width / new_w;
+	float h_ratio = (float)image.height / new_h;
+
+	for (int H = 0; H < new_h; H++) {
+		for (int W = 0; W < new_w; W++) {
+
+			int old_H = (int)(H * h_ratio);
+			int old_W = (int)(W * w_ratio);
+
+			new_photo(W, H, 0) = image(old_W, old_H, 0);
+			new_photo(W, H, 1) = image(old_W, old_H, 1);
+			new_photo(W, H, 2) = image(old_W, old_H, 2);
+		}
+	}
+}
+
+int main() {
+	resize();
+
+	return 0;
+}
+
+////////////////////////////////////////////////////////
 
 int main() {
 	frame();
