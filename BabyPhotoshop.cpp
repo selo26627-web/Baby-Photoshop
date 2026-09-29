@@ -50,6 +50,15 @@ void Save(){
     }
    current_image.saveImage(current_image_filename);
 }
+//Exit
+void Exit() {
+    cout<<"Do you want save before exit"<<endl;
+    string user;
+    cin>>user;
+    if (user == "Yes") {
+        Save();
+    }
+}
 //-------------------------------------------------------------
 //BlackANDWhite Filter
 //-------------------------------------------------------------
@@ -62,7 +71,8 @@ void BlackAndWhite(Image &image){
             int G = image.getPixel(row, col, 1);
             int B = image.getPixel(row, col, 2);
 
-            int AVG = (R + G + B)/3;
+
+            int AVG = (R+G+B)/3;
             int threshold = 128;
             if(AVG >= threshold){
                 image.setPixel(row, col, 0, 255);
@@ -79,8 +89,7 @@ void BlackAndWhite(Image &image){
 //-----------------------------------------------------
 //Rotate Filter
 //-----------------------------------------------------
-void RotateImage(Image &image)
-{
+void RotateImage(Image &image) {
     int Rotate;
     int newWidth, newHeight;
     cout<<"Enter Image rotation: "<<endl;
@@ -99,49 +108,56 @@ void RotateImage(Image &image)
 
     for(int y = 0; y < image.height; y++){
         for(int x = 0; x < image.width; x++){
+            for (int channel = 0; channel < 3; channel++ ) {
 
 
-            if(Rotate == 90){
 
-                NEW_image.setPixel(image.height - 1 - y, x, 0 , image.getPixel(y, x, 0));
-                NEW_image.setPixel(image.height - 1 - y, x, 1 , image.getPixel(y, x, 1));
-                NEW_image.setPixel(image.height - 1 - y, x, 2, image.getPixel(y, x, 2));
-            }else if(Rotate == 180){
+                if(Rotate == 90){
 
-                NEW_image.setPixel(image.width - 1 - x, image.height - 1 - y, 0 , image.getPixel(y, x, 0));
-                NEW_image.setPixel(image.width - 1 - x, image.height - 1 - y, 1 , image.getPixel(y, x, 1));
-                NEW_image.setPixel(image.width - 1 - x, image.height - 1 - y, 2, image.getPixel(y, x, 2));
-            }else if(Rotate == 270){
-                NEW_image.setPixel(y, image.width - 1 - x, 0 , image.getPixel(y, x, 0));
-                NEW_image.setPixel(y, image.width - 1 - x, 1 , image.getPixel(y, x, 1));
-                NEW_image.setPixel(y, image.width - 1 - x, 2, image.getPixel(y, x, 2));
+                    NEW_image.setPixel(image.height - 1 - y, x, channel, image.getPixel(y, x, channel));
+                }else if(Rotate == 180){
+
+                    NEW_image.setPixel(image.width - 1 - x, image.height - 1 - y, channel , image.getPixel(y, x, channel));
+                }else if(Rotate == 270){
+                    NEW_image.setPixel(y, image.width - 1 - x, channel , image.getPixel(y, x, channel));
+
+                }
             }
         }
+        image = NEW_image;
     }
-    image = NEW_image;
 }
-int main() {
-   Menu();{
-       int options;
-       cin>>options;
-       switch(options) {
-               case 1:
-               BlackAndWhite(current_image);
-               break;
-               case 2:
-               RotateImage(current_image);
-               break;
-               default:
-               Save();
-               break;
-           }
+int main()
+{
+    bool exit = false;
+    int options;
+    do
+    {
+        options = Menu();
 
+        switch(options)
+        {
+            case 3:
+                BlackAndWhite(current_image);
+                break;
 
-       }
+            case 10:
+                Save();
+                break;
 
+            case 11:
+                Exit();
+                exit = true;
+                break;
 
-   }
+            default:
+                cout << "Invalid option" << endl;
+        }
 
+    } while(exit == false);
+
+    return 0;
+}
 
 
 
