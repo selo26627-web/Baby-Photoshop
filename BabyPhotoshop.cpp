@@ -5,10 +5,11 @@
 //              DR.Mohamed ElRamly
 // Team Members: Jana Tarek, Salma Sayed, Youssef Amir, Malak Ahmed
 //Team IDs: 20250156, 20250283, 20250757, 20250837
-//-------------------------------------------------------
+//Responsibilities: Jana Tarek Filter 1, 5 - Salma Sayed Filter 2, 6 - Youssef Amir Filter 3, 7 - Malak Ahmed Filter 4, 8
+//-----------------------------------------------------------------------------------------------------------------------
 // This program applies different image-processing filters
 // and allows the user to load, modify, and save images.
-//-------------------------------------------------------
+//-----------------------------------------------------------------------------------------------------------------------
 
 
 //MENU
@@ -95,30 +96,27 @@ void RotateImage(Image &image)
         newWidth = image.height;
         newHeight = image.width;
     }
-    Image NEW_image(newWidth, newHeight);
+   Image NEW_image(newWidth, newHeight);
 
     for(int y = 0; y < image.height; y++){
         for(int x = 0; x < image.width; x++){
+            for (int channel = 0; channel < 3; channel++ ) {
 
+                if(Rotate == 90){
 
-            if(Rotate == 90){
+                    NEW_image.setPixel(image.height - 1 - y, x, channel, image.getPixel(y, x, channel));
+                }else if(Rotate == 180){
 
-                NEW_image.setPixel(image.height - 1 - y, x, 0 , image.getPixel(y, x, 0));
-                NEW_image.setPixel(image.height - 1 - y, x, 1 , image.getPixel(y, x, 1));
-                NEW_image.setPixel(image.height - 1 - y, x, 2, image.getPixel(y, x, 2));
-            }else if(Rotate == 180){
+                    NEW_image.setPixel(image.width - 1 - x, image.height - 1 - y, channel , image.getPixel(y, x, channel));
+                }else if(Rotate == 270){
+                    NEW_image.setPixel(y, image.width - 1 - x, channel , image.getPixel(y, x, channel));
 
-                NEW_image.setPixel(image.width - 1 - x, image.height - 1 - y, 0 , image.getPixel(y, x, 0));
-                NEW_image.setPixel(image.width - 1 - x, image.height - 1 - y, 1 , image.getPixel(y, x, 1));
-                NEW_image.setPixel(image.width - 1 - x, image.height - 1 - y, 2, image.getPixel(y, x, 2));
-            }else if(Rotate == 270){
-                NEW_image.setPixel(y, image.width - 1 - x, 0 , image.getPixel(y, x, 0));
-                NEW_image.setPixel(y, image.width - 1 - x, 1 , image.getPixel(y, x, 1));
-                NEW_image.setPixel(y, image.width - 1 - x, 2, image.getPixel(y, x, 2));
+                }
             }
         }
+        image = NEW_image;
     }
-    image = NEW_image;
+}
 }
 int main() {
    Menu();{
@@ -136,9 +134,7 @@ int main() {
                break;
            }
 
-
        }
-
 
    }
 
@@ -242,10 +238,6 @@ void frame() {
 			}
 		}
 	}
-	cout << "asamy srotak eh 3a4an a3melaha save ? \n";
-	string new_frame;
-	cin >> new_frame;
-	image.saveImage(new_frame);
 }
 
 int main() {
