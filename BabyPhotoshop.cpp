@@ -85,3 +85,76 @@ void grayscale(Image& image)
             }
         }
     }
+    // merge
+    void Resize(Image& image, int new_w, int new_h) {
+        Image new_photo(new_w, new_h);
+
+        float w_ratio = (float)image.width / new_w;
+        float h_ratio = (float)image.height / new_h;
+
+        for (int H = 0; H < new_h; H++) {
+            for (int W = 0; W < new_w; W++) {
+                int old_H = (int)(H * h_ratio);
+                int old_W = (int)(W * w_ratio);
+
+                for (int c = 0; c < 3; c++) {
+                    new_photo(W, H, c) = image(old_W, old_H, c);
+                }
+            }
+        }
+
+        image = new_photo;
+    }
+
+
+    void Merge(Image& image1, Image& image2) {
+        int choice;
+        int width, height;
+
+        cout << "1. Resize both images first then merge\n";
+        cout << "2. Merge the common area\n";
+        cin >> choice;
+
+        if (choice == 1) {
+            if (image1.width > image2.width)
+                width = image1.width;
+            else
+                width = image2.width;
+
+            if (image1.height > image2.height)
+                height = image1.height;
+            else
+                height = image2.height;
+
+            Resize(image1, width, height);
+            Resize(image2, width, height);
+        }
+        else if (choice == 2) {
+            if (image1.width < image2.width)
+                width = image1.width;
+            else
+                width = image2.width;
+
+            if (image1.height < image2.height)
+                height = image1.height;
+            else
+                height = image2.height;
+        }
+        else {
+            cout << "Invalid choice\n";
+            return;
+        }
+
+        Image merged_photo(width, height);
+
+        for (int H = 0; H < height; H++) {
+            for (int W = 0; W < width; W++) {
+                for (int c = 0; c < 3; c++) {
+                    merged_photo(W, H, c) =
+                        (image1(W, H, c) + image2(W, H, c)) / 2;
+                }
+            }
+        }
+
+        image1 = merged_photo;
+    }
