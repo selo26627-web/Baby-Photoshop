@@ -158,3 +158,25 @@ void grayscale(Image& image)
 
         image1 = merged_photo;
     }
+    //fix sunlight
+    void fixsunlight(Image& image) {
+        float precentage;
+        cout << "Enter blue reduction precentage (0 to 100)\n";
+        cin >> precentage;
+        if (precentage < 0 || precentage > 100) {
+            cout << "Invalid precentage\n";
+            return;
+
+        }
+        float factor = 1 - precentage / 100.0f;
+        Image new_photo(image.width, image.height);
+        for (int w = 0; w < image.width; w++) {
+            for (int h = 0; h < image.height; h++) {
+                new_photo(w, h, 0) = image(w, h, 0);
+                new_photo(w, h, 1) = image(w, h, 1);
+                new_photo(w, h, 2) = (int)(image(w, h, 2) * factor);
+            }
+
+        }
+        image = new_photo;
+    }
