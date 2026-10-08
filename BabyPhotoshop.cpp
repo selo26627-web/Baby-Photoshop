@@ -40,11 +40,11 @@ void loadImage(Image& image)
 
     if (filename.size() >= 4 &&
         (filename.substr(filename.size() - 4) == ".jpg" ||
-            filename.substr(filename.size() - 4) == ".png" ||
-            filename.substr(filename.size() - 4) == ".bmp" ||
-            filename.substr(filename.size() - 4) == ".tga" ||
-            (filename.size() >= 5 &&
-                filename.substr(filename.size() - 5) == ".jpeg")))
+         filename.substr(filename.size() - 4) == ".png" ||
+         filename.substr(filename.size() - 4) == ".bmp" ||
+         filename.substr(filename.size() - 4) == ".tga" ||
+         (filename.size() >= 5 &&
+          filename.substr(filename.size() - 5) == ".jpeg")))
     {
         fstream file(filename);
 
@@ -77,8 +77,8 @@ void grayscale(Image& image)
         for (int j = 0; j < image.height; j++)
         {
             int avg = (image(i, j, 0)
-                + image(i, j, 1)
-                + image(i, j, 2)) / 3;
+                     + image(i, j, 1)
+                     + image(i, j, 2)) / 3;
 
             image(i, j, 0) = avg;
             image(i, j, 1) = avg;
@@ -212,9 +212,9 @@ void frame(Image& image)
                     if ((H > 15 && H < 25) ||
                         (W > 15 && W < 25) ||
                         (H > image.height - 25 &&
-                            H < image.height - 15) ||
+                         H < image.height - 15) ||
                         (W > image.width - 25 &&
-                            W < image.width - 15))
+                         W < image.width - 15))
                     {
                         image(W, H, 0) = 255;
                         image(W, H, 1) = 255;
@@ -271,7 +271,7 @@ void horizontalFlip(Image& image)
             for (int k = 0; k < 3; k++)
             {
                 swap(image(i, j, k),
-                    image(image.width - 1 - i, j, k));
+                     image(image.width - 1 - i, j, k));
             }
         }
     }
@@ -285,7 +285,7 @@ void verticalFlip(Image& image)
             for (int k = 0; k < 3; k++)
             {
                 swap(image(i, j, k),
-                    image(i, image.height - 1 - j, k));
+                     image(i, image.height - 1 - j, k));
             }
         }
     }
@@ -312,8 +312,6 @@ void FlipImage(Image& image)
         cout << "Invalid option." << endl;
     }
 }
-
-
 //-------------------------------------------------------------
 // Filter 6 - Rotate Image
 //-------------------------------------------------------------
@@ -391,6 +389,7 @@ void RotateImage(Image& image)
 // Filter 7 - Darken and Lighten
 //-------------------------------------------------------------
 void lighten(Image& image)
+void lighten(Image &image)
 {
     for (int i = 0; i < image.width; i++)
     {
@@ -410,6 +409,7 @@ void lighten(Image& image)
 }
 
 void darken(Image& image)
+void darken(Image &image)
 {
     for (int i = 0; i < image.width; i++)
     {
@@ -515,6 +515,54 @@ void ImageEdges(Image& image) {
 
 //Filter 13 - emboss
 
+void Darken_Lighten(Image &image)
+{
+    int choice;
+
+    cout << "1- Darken " << endl;
+    cout << "2- Lighten " << endl;
+    cout << "Enter your option: ";
+    cin >> choice;
+
+    if (choice == 1)
+    {
+        darken(image);
+    }
+    else if (choice == 2)
+    {
+        lighten(image);
+    }
+    else
+    {
+        cout << "Invalid option." << endl;
+    }
+}
+//-------------------------------------------------------------
+// Filter 8 - Resize
+//-------------------------------------------------------------
+
+//-------------------------------------------------------------
+// Menu
+//-------------------------------------------------------------
+int Menu()
+{
+    int options;
+	cout << "choose filter: " << endl;
+
+    cout << "1- Filter 1: Grayscale Conversion" << endl;
+    cout << "2- Filter 2: Black and White" << endl;
+    cout << "3- Filter 3: Invert Image" << endl;
+    cout << "4- Filter 4: Adding a Frame to the Picture" << endl;
+    cout << "5- Filter 5: Flip Image" << endl;
+    cout << "6- Filter 6: Rotate Image" << endl;
+    cout << "7- Filter 7: Darken and Lighten Image" << endl;
+    cout << "8- Filter 8: Resizing Images" << endl;
+    cout << "9- Save" << endl;
+    cout << "10- Exit" << endl;
+    cout << endl;
+
+	cout << "Enter Your Option" << endl;
+    cin >> options;
 
 //-------------------------------------------------------------
 // Filter 14 - TV Filter
@@ -756,6 +804,104 @@ int main()
         }
 
     } while (exit == false);
+    return options;
+}
+
+//-------------------------------------------------------------
+// Save
+//-------------------------------------------------------------
+void Save()
+{
+    string user_input;
+    string new_name;
+
+    cout << "Do you want change image name? (yes/no): ";
+    cin >> user_input;
+
+    if (user_input == "yes")
+    {
+        cout << "Enter new name: ";
+        cin >> new_name;
+
+        current_image_filename = new_name;
+    }
+    current_image.saveImage(current_image_filename);
+    cout << "Saving as: " << current_image_filename << endl;
+    cout << "Image saved successfully." << endl;
+}
+
+//Exit
+void Exit() {
+    cout<<"Do you want save before exit"<<endl;
+    string user;
+    cin>>user;
+    if (user == "Yes") {
+        Save();
+    }
+}
+
+//-------------------------------------------------------------
+// Main
+//-------------------------------------------------------------
+int main()
+{
+    bool exit = false;
+    int options;
+
+    loadImage(current_image);
+
+    do
+    {
+        options = Menu();
+
+        switch(options)
+        {
+            case 1:
+                grayscale(current_image);
+                break;
+
+            case 2:
+                BlackAndWhite(current_image);
+                break;
+
+            case 3:
+                image_invert(current_image);
+                break;
+
+            case 4:
+                frame(current_image);
+                break;
+
+            case 5:
+                FlipImage(current_image);
+                break;
+
+            case 6:
+                RotateImage(current_image);
+                break;
+
+            case 7:
+                Darken_Lighten(current_image);
+                break;
+
+            case 8:
+                // Resize
+                break;
+
+            case 9:
+                Save();
+                break;
+
+            case 10:
+                Exit();
+                exit = true;
+                break;
+
+            default:
+                cout << "Invalid option" << endl;
+        }
+
+    } while(exit == false);
 
     return 0;
 }
