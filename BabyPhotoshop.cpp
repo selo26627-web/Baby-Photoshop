@@ -3,7 +3,7 @@
 #include "image_class.h"
 
 using namespace std;
-
+//load function
 void loadImage(Image& image)
 {
     string filename;
@@ -179,4 +179,111 @@ void grayscale(Image& image)
 
         }
         image = new_photo;
+    }
+    //oil painting
+    void oilPainting(Image& image) {
+        cout << "Choose brush size:\n";
+        cout << "1. Small brush\n";
+        cout << "2. Large brush\n";
+
+        int choice;
+        cin >> choice;
+
+        int radius;
+
+        if (choice == 1)
+            radius = 1;
+        else if (choice == 2)
+            radius = 3;
+        else {
+            cout << "Invalid choice\n";
+            return;
+        }
+
+        Image result(image.width, image.height);
+
+        for (int x = 0; x < image.width; x++) {
+            for (int y = 0; y < image.height; y++) {
+
+                int count[10] = {};
+                int sumRed[10] = {};
+                int sumGreen[10] = {};
+                int sumBlue[10] = {};
+
+                for (int nx = x - radius; nx <= x + radius; nx++) {
+                    for (int ny = y - radius; ny <= y + radius; ny++) {
+
+                        if (nx < 0 || nx >= image.width ||
+                            ny < 0 || ny >= image.height) {
+                            continue;
+                        }
+
+                        int red = image(nx, ny, 0);
+                        int green = image(nx, ny, 1);
+                        int blue = image(nx, ny, 2);
+
+                        int brightness = (red + green + blue) / 3;
+                        int group = brightness * 10 / 256;
+
+                        count[group]++;
+                        sumRed[group] += red;
+                        sumGreen[group] += green;
+                        sumBlue[group] += blue;
+                    }
+                }
+
+                int largestGroup = 0;
+
+                for (int g = 1; g < 10; g++) {
+                    if (count[g] > count[largestGroup]) {
+                        largestGroup = g;
+                    }
+                }
+
+                result(x, y, 0) =
+                    sumRed[largestGroup] / count[largestGroup];
+
+                result(x, y, 1) =
+                    sumGreen[largestGroup] / count[largestGroup];
+
+                result(x, y, 2) =
+                    sumBlue[largestGroup] / count[largestGroup];
+            }
+        }
+
+        image = result;
+    }
+    //skew filter
+    void skew(Image& image)
+    {
+        int width = image.width;
+        int height = image.height;
+
+        double angle;
+        cout << "Enter skew angle: ";
+        cin >> angle;
+
+        double shear = tan(angle * 3.141592653589793 / 180.0);
+
+        int newWidth = width + abs((int)(shear * height));
+
+        Image result(newWidth, height);
+
+        for (int y = 0; y < height; y++)
+        {
+            for (int x = 0; x < width; x++)
+            {
+                int newX = x + (int)(shear * (height - y));
+
+                if (newX >= 0 && newX < newWidth)
+                {
+                    for (int c = 0; c < 3; c++)
+                    {
+                        result(newX, y, c) = image(x, y, c);
+                    }
+                }
+            }
+        }
+
+        image = result;
     }
