@@ -38,7 +38,7 @@ void loadImage(Image& image)
     }
 }
 
-//Greyscale
+//Grayscale
 void grayscale(Image& image)
 {
     for (int i = 0; i < image.width; i++)
